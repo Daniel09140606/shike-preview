@@ -1265,6 +1265,9 @@ select,#v-drinks select,.swc-pick select,.cal-j select{background-color:var(--fi
 @media(max-width:300px){.dk:not([data-t=""]):not([data-t=shop]) .dk-act,.swc[data-on="1"] .swc-act{grid-template-columns:1fr;position:static}.pk-done{grid-template-columns:1fr;order:-2}.dk-act .btn.pick,.swc-act .btn.pick{order:-1}}
 @media(min-width:560px) and (min-aspect-ratio:1/1){.flybox{position:sticky;top:12px;grid-column:1;grid-row:1/5;align-self:start;height:min(52vh,420px)}}
 @media(max-height:520px) and (min-width:560px){.flybox{height:min(44vh,230px)}.dk-act .btn.pick,.swc-act .btn.pick{min-height:48px}}
+/* ===== v3.9.3 ===== */
+/* 還沒抽到甜點時，餐罩一定在。以前點圖、按 Esc、抽完改條件，會留下揭曉動畫的狀態，把它藏起來 */
+.swc[data-on="0"] #sweet-dome{visibility:visible!important}.swc[data-on="0"] #sweet-dome,.swc[data-on="0"] #sweet-dome *{animation:none!important}
 </style>
 </head>
 <body data-s="name">
@@ -2559,7 +2562,7 @@ function makeDex2(getStorage){
 /* ---- v3.6：備份。暱稱不放進去。檔案由使用者自己保管 ---- */
 /* 第 2 版多了飲料和甜點圖鑑。版本號一定要換：沒換的話，舊版會照收，卻默默丟掉那兩份 */
 var BACKUP_V=2,BACKUP_MAX=12e6;
-function makeBackup(o){return JSON.stringify({app:'食刻',kind:'shike-backup',v:BACKUP_V,from:'v3.9.2',made:o.made,records:o.records,dex:o.dex,dexDrink:o.dexDrink||[],dexSweet:o.dexSweet||[],prefs:o.prefs,auto:o.auto,intro:o.intro});}
+function makeBackup(o){return JSON.stringify({app:'食刻',kind:'shike-backup',v:BACKUP_V,from:'v3.9.3',made:o.made,records:o.records,dex:o.dex,dexDrink:o.dexDrink||[],dexSweet:o.dexSweet||[],prefs:o.prefs,auto:o.auto,intro:o.intro});}
 function readBackup(t){
   var o;
   if(typeof t!=='string'||!t.trim()) return {ok:false,msg:'這個檔案是空的。'};
